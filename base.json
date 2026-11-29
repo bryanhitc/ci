@@ -7,7 +7,7 @@
   "timezone": "America/New_York",
   "minimumReleaseAge": "7 days",
   "minimumReleaseAgePackageManagerSync": true,
-  "schedule": ["after 9am and before 5pm on sunday"],
+  "schedule": ["after 4am and before 9am on sunday"],
   "assignees": ["bryanhitc"],
   "assignAutomerge": false,
   "osvVulnerabilityAlerts": true,
