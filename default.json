@@ -12,7 +12,7 @@
   },
   "lockFileMaintenance": {
     "enabled": true,
-    "schedule": ["before 5am on the first day of the month"],
+    "schedule": ["after 1pm and before 5pm on the first day of the month"],
     "automerge": true
   },
   "packageRules": [

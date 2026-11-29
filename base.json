@@ -4,9 +4,10 @@
     "config:recommended",
     ":dependencyDashboard"
   ],
+  "timezone": "America/New_York",
   "minimumReleaseAge": "7 days",
   "minimumReleaseAgePackageManagerSync": true,
-  "schedule": ["before 5am on monday"],
+  "schedule": ["after 9am and before 5pm on sunday"],
   "assignees": ["bryanhitc"],
   "assignAutomerge": false,
   "osvVulnerabilityAlerts": true,
