@@ -2,7 +2,7 @@ name: Validate CI Config
 
 on:
   push:
-    branches: [main]
+    branches: [main, "renovate/**"]
   pull_request:
 
 concurrency:

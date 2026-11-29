@@ -14,11 +14,11 @@ Single source of truth for GitHub Actions reusable workflows and Renovate depend
   - 12-hour soak (`minimumReleaseAge`) on security fixes (`vulnerabilityAlerts` + `osvVulnerabilityAlerts`), scheduled at any time and grouped together into one PR so multi-advisory repos don't deadlock against `cargo deny check advisories`.
   - Dependency Dashboard enabled.
   - Assigns `bryanhitc` with `assignAutomerge: false`, so PRs requiring manual review (e.g. `major` updates or `base.json` repos) notify immediately while auto-merge PRs stay silent unless CI/tests fail.
-- `default.json`: Extends `base.json` and adds PR-based auto-merge (`automergeType: "pr"`, `ignoreTests: false`) for code repositories with automated tests:
-  - Groups `minor`/`patch`/`pin`/`digest` updates into a single weekly PR and auto-merges when CI passes.
-  - Auto-merges the grouped security PR once CI passes.
+- `default.json`: Extends `base.json` and adds branch-based auto-merge (`automergeType: "branch"`, `ignoreTests: false`) for code repositories with automated tests:
+  - Groups `minor`/`patch`/`pin`/`digest` updates onto a `renovate/*` branch and merges directly to the default branch once CI passes—no PR notification unless tests fail (in which case Renovate falls back to opening a PR and assigning `bryanhitc`).
+  - Auto-merges grouped security fixes once CI passes.
   - Runs monthly `lockFileMaintenance` (1st of the month, 1 PM–5 PM ET) with auto-merge to keep transitive dependencies (e.g. `Cargo.lock`) patched without colliding with Sunday weekly PRs.
-  - Leaves `major` updates open for manual review.
+  - Leaves `major` updates open as PRs for manual review.
 
 ## Onboarding a Repository
 
@@ -30,7 +30,7 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, "renovate/**"]
   pull_request:
   workflow_dispatch:
 
