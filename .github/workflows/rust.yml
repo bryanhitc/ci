@@ -68,11 +68,21 @@ jobs:
 
       - name: Run Clippy
         if: ${{ inputs.run-clippy }}
-        run: cargo clippy ${{ inputs.cargo-args }} -- ${{ inputs.clippy-args }}
+        env:
+          CARGO_ARGS: ${{ inputs.cargo-args }}
+          CLIPPY_ARGS: ${{ inputs.clippy-args }}
+        run: |
+          read -ra cargo_args <<< "$CARGO_ARGS"
+          read -ra clippy_args <<< "$CLIPPY_ARGS"
+          cargo clippy "${cargo_args[@]}" -- "${clippy_args[@]}"
 
       - name: Run tests
         if: ${{ inputs.run-test }}
-        run: cargo test ${{ inputs.cargo-args }}
+        env:
+          CARGO_ARGS: ${{ inputs.cargo-args }}
+        run: |
+          read -ra cargo_args <<< "$CARGO_ARGS"
+          cargo test "${cargo_args[@]}"
 
   audit:
     name: Security Audit
