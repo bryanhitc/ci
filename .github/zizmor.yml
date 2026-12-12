@@ -1,0 +1,6 @@
+rules:
+  ref-version-mismatch:
+    ignore:
+      # dtolnay/rust-toolchain only publishes to a moving `master` branch (no semver tags),
+      # so its pinned SHA intentionally lags `master` during Renovate's 7-day cooldown.
+      - rust.yml:58
