@@ -10,7 +10,7 @@ Single source of truth for GitHub Actions reusable workflows and Renovate depend
 
 ### Renovate Presets
 - `base.json`: Shared policy **without** auto-merge (ideal for infra/GitOps repos like `homelab`):
-  - 7-day cooldown (`minimumReleaseAge`, synced to Cargo/package managers via `minimumReleaseAgePackageManagerSync`) on routine updates, scheduled Sundays 4 AM–5 AM `America/New_York` (`after 4am and before 5am on sunday`) so strictly one PR batch opens at 4 AM and auto-merges at 6 AM before waking up.
+  - 7-day cooldown (`minimumReleaseAge`, synced to Cargo/package managers via `minimumReleaseAgePackageManagerSync`) on routine updates, scheduled Saturdays 4 AM–5 AM `America/New_York` (`after 4am and before 5am on saturday`) so strictly one PR batch opens at 4 AM and auto-merges at 6 AM before waking up.
   - 12-hour soak (`minimumReleaseAge`) on security fixes (`vulnerabilityAlerts` + `osvVulnerabilityAlerts`), scheduled at any time and grouped together into one PR so multi-advisory repos don't deadlock against `cargo deny check advisories`.
   - Dependency Dashboard enabled.
   - Assigns `bryanhitc` with `assignAutomerge: false`, so PRs requiring manual review (e.g. `major` updates or `base.json` repos) notify immediately while auto-merge PRs stay silent unless CI/tests fail.
