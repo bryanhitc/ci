@@ -102,7 +102,12 @@ jobs:
         with:
           tool: cargo-deny
 
+      # Warn without failing on pull_request so unrelated PRs (e.g. Renovate routine updates)
+      # aren't blocked by transitive Cargo.lock advisories before Renovate supports lockfile-only
+      # transitive security updates (https://github.com/renovatebot/renovate/issues/46377).
+      # Push to main still fails hard so advisories on the default branch alert immediately.
       - name: Scan for advisories
+        continue-on-error: ${{ github.event_name == 'pull_request' }}
         run: |
           if [ -f deny.toml ] || [ -f .deny.toml ] || [ -f .cargo/deny.toml ] || [ -f .config/deny.toml ]; then
             cargo deny check advisories

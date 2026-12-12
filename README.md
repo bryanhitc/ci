@@ -5,7 +5,7 @@ Single source of truth for GitHub Actions reusable workflows and Renovate depend
 ## Contents
 
 ### Reusable Workflows (`.github/workflows/`)
-- `rust.yml`: Runs `cargo fmt --check`, `cargo clippy`, `cargo test` (sharing one warm cache/build directory), and `cargo deny check advisories` (using the repo's `deny.toml` if present, or a sensible fallback that fails on real advisories and direct unmaintained crates without failing on transitive unmaintained crates).
+- `rust.yml`: Runs `cargo fmt --check`, `cargo clippy`, `cargo test` (sharing one warm cache/build directory), and `cargo deny check advisories` (using the repo's `deny.toml` if present, or a sensible fallback that fails on real advisories and direct unmaintained crates without failing on transitive unmaintained crates; non-blocking on `pull_request` via `continue-on-error` so transitive `Cargo.lock` advisories don't block unrelated PRs, while still failing hard on `push` to `main`).
 - `ci.yml`: Self-validates the JSON and Renovate presets in this repository.
 
 ### Renovate Presets
