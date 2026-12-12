@@ -17,7 +17,7 @@ Single source of truth for GitHub Actions reusable workflows and Renovate depend
 - `default.json`: Extends `base.json` and adds PR-based auto-merge (`automergeType: "pr"`, `ignoreTests: false`) for code repositories with automated tests:
   - Groups `minor`/`patch`/`pin`/`digest` updates into a single weekly PR and auto-merges when CI passes.
   - Auto-merges the grouped security PR once CI passes.
-  - Runs monthly `lockFileMaintenance` (1st of the month, 4 AM–5 AM ET) with auto-merge to keep transitive dependencies (e.g. `Cargo.lock`) patched.
+  - Runs weekly `lockFileMaintenance` (Fridays 6 PM–7 PM ET, auto-merging at 8 PM ET before Saturday's routine PRs) to keep transitive dependencies (e.g. `Cargo.lock`) patched.
   - Leaves `major` updates open for manual review.
 
 ## Onboarding a Repository
