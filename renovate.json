@@ -1,6 +1,15 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
-    "github>bryanhitc/ci"
+    "github>bryanhitc/ci:base"
+  ],
+  "packageRules": [
+    {
+      "description": "Allow dtolnay/rust-toolchain master digest updates without a release timestamp (manually reviewed via ci:base; see dtolnay/rust-toolchain#180, renovatebot/renovate#45236)",
+      "matchManagers": ["github-actions"],
+      "matchPackageNames": ["dtolnay/rust-toolchain"],
+      "matchUpdateTypes": ["digest"],
+      "minimumReleaseAgeBehaviour": "timestamp-optional"
+    }
   ]
 }
