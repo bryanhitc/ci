@@ -30,8 +30,9 @@ jobs:
           done
 
       - name: Validate Renovate configs
-        run: |
-          npx --yes --package renovate renovate-config-validator --no-global --strict base.json default.json renovate.json
+        uses: docker://renovate/renovate:45.16.2@sha256:fe17ff673cbd219048865bbe55f9e813341cbb6ea3c3fed841494e72921ab1c7
+        with:
+          args: renovate-config-validator --no-global --strict base.json default.json renovate.json
 
       - name: Lint workflows (actionlint)
         uses: docker://rhysd/actionlint:1.7.12@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667
