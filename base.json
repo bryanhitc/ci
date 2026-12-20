@@ -19,5 +19,13 @@
     "groupName": "security updates",
     "groupSlug": "security-updates",
     "addLabels": ["security"]
-  }
+  },
+  "packageRules": [
+    {
+      "description": "Allow container and OCI Helm chart updates from ghcr.io (which omits release timestamps) while enforcing minimumReleaseAge automatically once Renovate adds GHCR timestamp support",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["ghcr.io/**"],
+      "minimumReleaseAgeBehaviour": "timestamp-optional"
+    }
+  ]
 }
