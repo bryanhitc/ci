@@ -36,8 +36,7 @@ on:
         type: boolean
         default: true
 
-permissions:
-  contents: read
+permissions: {}
 
 env:
   CARGO_TERM_COLOR: always
@@ -47,6 +46,8 @@ jobs:
     name: Build, Lint & Test
     if: ${{ inputs.run-fmt || inputs.run-clippy || inputs.run-test }}
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     defaults:
       run:
         working-directory: ${{ inputs.working-directory }}
@@ -63,6 +64,7 @@ jobs:
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
         with:
           workspaces: ${{ inputs.working-directory }}
+          save-if: ${{ github.event_name == 'push' }}
 
       - name: Check formatting
         if: ${{ inputs.run-fmt }}
@@ -90,6 +92,8 @@ jobs:
     name: Security Audit
     if: ${{ inputs.run-audit }}
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     defaults:
       run:
         working-directory: ${{ inputs.working-directory }}

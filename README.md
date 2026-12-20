@@ -34,12 +34,16 @@ on:
   pull_request:
   workflow_dispatch:
 
+permissions: {}
+
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   rust:
+    permissions:
+      contents: read
     uses: bryanhitc/ci/.github/workflows/rust.yml@main
 ```
 
