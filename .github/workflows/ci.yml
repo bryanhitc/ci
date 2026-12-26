@@ -30,7 +30,7 @@ jobs:
           done
 
       - name: Validate Renovate configs
-        uses: docker://renovate/renovate:45.16.2@sha256:fe17ff673cbd219048865bbe55f9e813341cbb6ea3c3fed841494e72921ab1c7
+        uses: docker://renovate/renovate:45.43.8@sha256:5e0094e6475f75c880fe4f9d8576b2ca9a9944e186e1cf5ebf4864e14325edcf
         with:
           args: renovate-config-validator --no-global --strict base.json default.json renovate.json
 
